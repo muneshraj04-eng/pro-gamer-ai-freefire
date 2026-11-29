@@ -1,699 +1,150 @@
-package package com.progamer.ai
+package com.progamer.ai
 
 import android.app.Activity
-import android.content.Intent
-import android.graphics.Color
-import android.net.Uri
 import android.os.Bundle
-import android.speech.tts.TextToSpeech
+import android.graphics.Color
 import android.view.Gravity
-import android.view.ViewGroup
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import android.widget.TextView
-import java.util.Locale
-
-class MainActivity : Activity(), TextToSpeech.OnInitListener {
-    private lateinit var page: LinearLayout
-    private lateinit var answer: TextView
-    private lateinit var coachInput: EditText
-    private lateinit var screenshotPreview: ImageView
-    private var tts: TextToSpeech? = null
-    private var ttsReady = false
-    private val pickImageCode = 410
-    private val bg = Color.rgb(13, 18, 32)
-    private val panel = Color.rgb(27, 36, 55)
-    private val accent = Color.rgb(70, 220, 130)
-    private val white = Color.WHITE
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        tts = TextToSpeech(this, this)
-
-        val scroll = ScrollView(this)
-        page = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(20, 24, 20, 30)
-            setBackgroundColor(bg)
-        }
-        scroll.addView(page)
-        setContentView(scroll)
-
-        addText("PRO GAMER AI", 28f, accent, true, Gravity.CENTER)
-        addText("हिंदी गेमिंग कोच • रणनीति • अभ्यास", 15f, white, false, Gravity.CENTER)
-        addText("यह ऐप सलाह और अभ्यास गाइड देता है। यह गेम को अपने-आप नहीं चलाताpackage com.progamer.ai
-
-import android.app.Activity
-import android.content.Intent
-import android.graphics.Color
-import android.net.Uri
-import android.os.Bundle
-import android.speech.tts.TextToSpeech
-import android.view.Gravity
-import android.view.ViewGroup
-import android.widget.Button
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
-import java.util.Locale
-
-class MainActivity : Activity(), TextToSpeech.OnInitListener {
-    private lateinit var page: LinearLayout
-    private lateinit var answer: TextView
-    private lateinit var coachInput: EditText
-    private lateinit var screenshotPreview: ImageView
-    private var tts: TextToSpeech? = null
-    private var ttsReady = false
-    private val pickImageCode = 410
-    private val bg = Color.rgb(13, 18, 32)
-    private val panel = Color.rgb(27, 36, 55)
-    private val accent = Color.rgb(70, 220, 130)
-    private val white = Color.WHITE
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        tts = TextToSpeech(this, this)
-
-        val scroll = ScrollView(this)
-        page = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(20, 24, 20, 30)
-            setBackgroundColor(bg)
-        }
-        scroll.addView(page)
-        setContentView(scroll)
-
-        addText("PRO GAMER AI", 28f, accent, true, Gravity.CENTER)
-        addText("हिंदी गेमिंग कोच • रणनीति • अभ्यास", 15f, white, false, Gravity.CENTER)
-        addText("यह ऐप सलाह और अभ्यास गाइड देता है। यह गेम को अपने-आप नहीं चलाता और न ही aim या controls में बदलाव करता है।", 13f, Color.LTGRAY, false, Gravity.CENTER)
-        addGap(18)
-
-        addSection("🎯 Survival & Defence", "• खुले मैदान में देर तक न रुकें।\n• कवर से कवर तक सुरक्षित तरीके से जाएँ।\n• लड़ाई शुरू करने से पहले आसपास की स्थिति देखें।\n• जरूरत न हो तो अनावश्यक मुकाबले से बचें।")
-        addSection("🌀 Safe Zone Strategy", "• मैप पर ज़ोन की स्थिति समय-समय पर देखें।\n• ज़ोन के किनारे पर फँसने से बचने के लिए पहले से योजना बनाएँ।\n• सुरक्षित रास्ता चुनें और टीम से दूरी न बढ़ाएँ।")
-        addSection("🤝 Teamwork Coach", "• टीम के साथ संवाद बनाए रखें।\n• साथी की लोकेशन और ज़रूरत समझें।\n• अकेले आगे बढ़ने के बजाय साथ में मूव करें।\n• संसाधन और जानकारी टीम के साथ साझा करें।")
-        addSection("🎯 Aim Practice", "• ट्रेनिंग मोड में नियमित अभ्यास करें।\n• निशाने पर स्थिरता और सही timing पर ध्यान दें।\n• छोटी practice sessions रखें और अपनी प्रगति नोट करें।")
-        addSection("⚙️ Sensitivity Guide", "• एक बार में केवल एक setting बदलें।\n• Training mode में आराम से जाँचें।\n• जो setting आपके नियंत्रण में मदद करे, उसे रखें।\n• किसी दूसरे खिलाड़ी की setting हर डिवाइस पर समान काम नहीं करती।")
-        addSection("🔫 Weapon Basics", "• हथियार की दूरी और उपयोग समझें।\n• अपने खेलने के तरीके के अनुसार loadout चुनें।\n• recoil और reload timing का अभ्यास करें।")
-        addSection("📋 Match Review Checklist", "मैच के बाद खुद से पूछें:\n1. क्या मैंने ज़ोन समय पर देखा?\n2. क्या मैं कवर में रहा?\n3. क्या टीम से संपर्क बना रहा?\n4. किस गलती को अगली बार सुधारूँगा?")
-        addSection("📅 Daily Practice Plan", "• 5 मिनट: movement warm-up\n• 10 मिनट: aim practice\n• 5 मिनट: recoil और weapon practice\n• 5 मिनट: पिछले मैच की गलतियों की समीक्षा")
-
-        addGap(12)
-        addText("AI Coach से सवाल पूछें", 20f, accent, true)
-        coachInput = EditText(this).apply {
-            hint = "जैसे: ज़ोन, aim, टीम या sensitivity"
-            setHintTextColor(Color.LTGRAY)
-            setTextColor(white)
-            textSize = 15f
-            setPadding(14, 12, 14, 12)
-            setBackgroundColor(panel)
-        }
-        page.addView(coachInput, matchWidth())
-        addButton("जवाब देखें") { showCoachAnswer(coachInput.text.toString()) }
-        answer = addText("आपका जवाब यहाँ दिखाई देगा।", 15f, white, false)
-
-        addGap(14)
-        addText("मैच स्क्रीनशॉट चुनें", 20f, accent, true)
-        addText("स्क्रीनशॉट देखकर नीचे दी गई checklist से खुद समीक्षा करें। यह संस्करण तस्वीर का अपने-आप AI विश्लेषण नहीं करता।", 13f, Color.LTGRAY, false)
-        addButton("फोन से स्क्रीनशॉट चुनें") {
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "image/*"
-            }
-            startActivityForResult(intent, pickImageCode)
-        }
-        screenshotPreview = ImageView(this).apply {
-            adjustViewBounds = true
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            setBackgroundColor(panel)
-        }
-        page.addView(screenshotPreview, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 520
-        ))
-        addButton("स्क्रीनशॉट हटाएँ") { screenshotPreview.setImageDrawable(null) }
-
-        addGap(14)
-        addText("Voice Coach", 20f, accent, true)
-        addButton("हिंदी में सलाह सुनें") {
-            speak("सुरक्षित कवर चुनें, ज़ोन पर ध्यान दें, टीम के साथ रहें और हर मैच के बाद अपनी गलतियों package com.progamer.ai
-
-import android.app.Activity
-import android.content.Intent
-import android.graphics.Color
-import android.net.Uri
-import android.os.Bundle
-import android.speech.tts.TextToSpeech
-import android.view.Gravity
-import android.view.ViewGroup
-import android.widget.Button
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
-import java.util.Locale
-
-class MainActivity : Activity(), TextToSpeech.OnInitListener {
-    private lateinit var page: LinearLayout
-    private lateinit var answer: TextView
-    private lateinit var coachInput: EditText
-    private lateinit var screenshotPreview: ImageView
-    private var tts: TextToSpeech? = null
-    private var ttsReady = false
-    private val pickImageCode = 410
-    private val bg = Color.rgb(13, 18, 32)
-    private val panel = Color.rgb(27, 36, 55)
-    private val accent = Color.rgb(70, 220, 130)
-    private val white = Color.WHITE
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        tts = TextToSpeech(this, this)
-
-        val scroll = ScrollView(this)
-        page = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(20, 24, 20, 30)
-            setBackgroundColor(bg)
-        }
-        scroll.addView(page)
-        setContentView(scroll)
-
-        addText("PRO GAMER AI", 28f, accent, true, Gravity.CENTER)
-        addText("हिंदी गेमिंग कोच • रणनीति • अभ्यास", 15f, white, false, Gravity.CENTER)
-        addText("यह ऐप सलाह और अभ्यास गाइड देता है। यह गेम को अपने-आप नहीं चलाता और न ही aim या controls में बदलाव करता है।", 13f, Color.LTGRAY, false, Gravity.CENTER)
-        addGap(18)
-
-        addSection("🎯 Survival & Defence", "• खुले मैदान में देर तक न रुकें।\n• कवर से कवर तक सुरक्षित तरीके से जाएँ।\n• लड़ाई शुरू करने से पहले आसपास की स्थिति देखें।\n• जरूरत न हो तो अनावश्यक मुकाबले से बचें।")
-        addSection("🌀 Safe Zone Strategy", "• मैप पर ज़ोन की स्थिति समय-समय पर देखें।\n• ज़ोन के किनारे पर फँसने से बचने के लिए पहले से योजना बनाएँ।\n• सुरक्षित रास्ता चुनें और टीम से दूरी न बढ़ाएँ।")
-        addSection("🤝 Teamwork Coach", "• टीम के साथ संवाद बनाए रखें।\n• साथी की लोकेशन और ज़रूरत समझें।\n• अकेले आगे बढ़ने के बजाय साथ में मूव करें।\n• संसाधन और जानकारी टीम के साथ साझा करें।")
-        addSection("🎯 Aim Practice", "• ट्रेनिंग मोड में नियमित अभ्यास करें।\n• निशाने पर स्थिरता और सही timing पर ध्यान दें।\n• छोटी practice sessions रखें और अपनी प्रगति नोट करें।")
-        addSection("⚙️ Sensitivity Guide", "• एक बार में केवल एक setting बदलें।\n• Training mode में आराम से जाँचें।\n• जो setting आपके नियंत्रण में मदद करे, उसे रखें।\n• किसी दूसरे खिलाड़ी की setting हर डिवाइस पर समान काम नहीं करती।")
-        addSection("🔫 Weapon Basics", "• हथियार की दूरी और उपयोग समझें।\n• अपने खेलने के तरीके के अनुसार loadout चुनें।\n• recoil और reload timing का अभ्यास करें।")
-        addSection("📋 Match Review Checklist", "मैच के बाद खुद से पूछें:\n1. क्या मैंने ज़ोन समय पर देखा?\n2. क्या मैं कवर में रहा?\n3. क्या टीम से संपर्क बना रहा?\n4. किस गलती को अगली बार सुधारूँगा?")
-        addSection("📅 Daily Practice Plan", "• 5 मिनट: movement warm-up\n• 10 मिनट: aim practice\n• 5 मिनट: recoil और weapon practice\n• 5 मिनट: पिछले मैच की गलतियों की समीक्षा")
-
-        addGap(12)
-        addText("AI Coach से सवाल पूछें", 20f, accent, true)
-        coachInput = EditText(this).apply {
-            hint = "जैसे: ज़ोन, aim, टीम या sensitivity"
-            setHintTextColor(Color.LTGRAY)
-            setTextColor(white)
-            textSize = 15f
-            setPadding(14, 12, 14, 12)
-            setBackgroundColor(panel)
-        }
-        page.addView(coachInput, matchWidth())
-        addButton("जवाब देखें") { showCoachAnswer(coachInput.text.toString()) }
-        answer = addText("आपका जवाब यहाँ दिखाई देगा।", 15f, white, false)
-
-        addGap(14)
-        addText("मैच स्क्रीनशॉट चुनें", 20f, accent, true)
-        addText("स्क्रीनशॉट देखकर नीचे दी गई checklist से खुद समीक्षा करें। यह संस्करण तस्वीर का अपने-आप AI विश्लेषण नहीं करता।", 13f, Color.LTGRAY, false)
-        addButton("फोन से स्क्रीनशॉट चुनें") {
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "image/*"
-            }
-            startActivityForResult(intent, pickImageCode)
-        }
-        screenshotPreview = ImageView(this).apply {
-            adjustViewBounds = true
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            setBackgroundColor(panel)
-        }
-        page.addView(screenshotPreview, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 520
-        ))
-        addButton("स्क्रीनशॉट हटाएँ") { screenshotPreview.setImageDrawable(null) }
-
-        addGap(14)
-        addText("Voice Coach", 20f, accent, true)
-        addButton("हिंदी में सलाह सुनें") {
-            speak("सुरक्षित कवर चुनें, ज़ोन पर ध्यान दें, टीम के साथ रहें और हर मैच के बाद अपनी गलतियों की समीक्षा करें।")
-        }
-        addButton("आवाज़ बंद करें") { tts?.stop() }
-
-        addGap(18)
-        addText("नोट: यह ऑफलाइन गाइड है। इसमें लाइव गेम डेटा, ऑनलाइन AI सर्वर या ऑटोमैटिक मैच पहचान शामिल नहीं है।", 12f, Color.LTGRAY, false, Gravity.CENTER)
-    }
-
-    private fun matchWidth(): LinearLayout.LayoutParams =
-        LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-
-    private fun addGap(height: Int) {
-        val spacer = TextView(this)
-        page.addView(spacer, LinearLayout.LayoutParams(1, height))
-    }
-
-    private fun addText(
-        value: String,
-        size: Float,
-        color: Int,
-        bold: Boolean = false,
-        gravity: Int = Gravity.START
-    ): TextView {
-        val view = TextView(this).apply {
-            text = value
-            textSize = size
-            setTextColor(color)
-            this.gravity = gravity
-            if (bold) setTypeface(null, android.graphics.Typeface.BOLD)
-            setPadding(2, 7, 2, 7)
-        }
-        page.addView(view, matchWidth())
-        return view
-    }
-
-    private fun addButton(label: String, action: () -> Unit) {
-        val button = Button(this).apply {
-            text = label
-            setOnClickListener { action() }
-        }
-        val params = matchWidth()
-        params.topMargin = 6
-        params.bottomMargin = 6
-        page.addView(button, params)
-    }
-
-    private fun addSection(title: String, details: String) {
-        val card = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(16, 12, 16, 12)
-            setBackgroundColor(panel)
-        }
-        val heading = TextView(this).apply {
-            text = title
-            textSize = 18f
-            setTextColor(accent)
-            setTypeface(null, android.graphics.Typeface.BOLD)
-        }
-        val body = TextView(this).apply {
-            text = details
-            textSize = 14f
-            setTextColor(white)
-            setPadding(0, 8, 0, 2)
-        }
-        card.addView(heading)
-        card.addView(body)
-        val params = matchWidth()
-        params.bottomMargin = 12
-        page.addView(card, params)
-    }
-
-    private fun showCoachAnswer(question: String) {
-        val q = question.lowercase(Locale.ROOT)
-        val result = when {
-            q.contains("zone") || q.contains("ज़ोन") || q.contains("जोन") ->
-                "ज़ोन को बार-बार देखें, पहले से सुरक्षित रास्ता चुनें और आखिरी समय में भागने से बचें।"
-            q.contains("aim") || q.contains("निशाना") ->
-                "Training mode में छोटे अभ्यास करें। स्थिरता, सही timing और crosshair placement पर ध्यान दें।"
-            q.contains("team") || q.contains("टीम") || q.contains("साथी") ->
-                "टीम से संपर्क बनाए रखें, साथ में मूव करें और साथी की स्थिति की जानकारी साझा करें।"
-            q.contains("sensitivity") || q.contains("सेंसिटिविटी") ->
-                "एक बार में एक setting बदलें और Training mode में जाँचें। आरामदायक नियंत्रण को प्राथमिकता दें।"
-            q.contains("weapon") || q.contains("हथियार") ->
-                "हथियार की दूरी, recoil और reload timing समझें। अपने खेल के अनुसार loadout चुनें।"
-            q.isBlank() -> "पहले अपना सवाल लिखें।"
-            else -> "अच्छी रणनीति के लिए कवर, ज़ोन, टीमवर्क और अभ्यास पर ध्यान दें। आप zone, aim, team या sensitivity के बारे में पूछ सकते हैं।"
-        }
-        answer.text = result
-        speak(result)
-    }
-
-    private fun speak(message: String) {
-        if (ttsReady) {
-            tts?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "coach_message")
-        } else {
-            answer.text = "Voice तैयार हो रही है। कृपया थोड़ी देर बाद फिर दबाएँ।"
-        }
-    }
-
-    override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            val result = tts?.setLanguage(Locale("hi", "IN"))
-            ttsReady = result != TextToSpeech.LANG_MISSING_DATA &&
-                result != TextToSpeech.LANG_NOT_SUPPORTED
-        }
-    }
-
-    @Deprecated("Deprecated in Android")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == pickImageCode && resultCode == RESULT_OK) {
-            val uri: Uri? = data?.data
-            if (uri != null) screenshotPreview.setImageURI(uri)
-        }
-    }
-
-    override fun onDestroy() {
-        tts?.stop()
-        tts?.shutdown()
-        super.onDestroy()
-    }
-}
- समीक्षा करें।")
-        }
-        addButton("आवाज़ बंद करें") { tts?.stop() }
-
-        addGap(18)
-        addText("नोट: यह ऑफलाइन गाइड है। इसमें लाइव गेम डेटा, ऑनलाइन AI सर्वर या ऑटोमैटिक मैच पहचान शामिल नहीं है।", 12f, Color.LTGRAY, false, Gravity.CENTER)
-    }
-
-    private fun matchWidth(): LinearLayout.LayoutParams =
-        LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-
-    private fun addGap(height: Int) {
-        val spacer = TextView(this)
-        page.addView(spacer, LinearLayout.LayoutParams(1, height))
-    }
-
-    private fun addText(
-        value: String,
-        size: Float,
-        color: Int,
-        bold: Boolean = false,
-        gravity: Int = Gravity.START
-    ): TextView {
-        val view = TextView(this).apply {
-            text = value
-            textSize = size
-            setTextColor(color)
-            this.gravity = gravity
-            if (bold) setTypeface(null, android.graphics.Typeface.BOLD)
-            setPadding(2, 7, 2, 7)
-        }
-        page.addView(view, matchWidth())
-        return view
-    }
-
-    private fun addButton(label: String, action: () -> Unit) {
-        val button = Button(this).apply {
-            text = label
-            setOnClickListener { action() }
-        }
-        val params = matchWidth()
-        params.topMargin = 6
-        params.bottomMargin = 6
-        page.addView(button, params)
-    }
-
-    private fun addSection(title: String, details: String) {
-        val card = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(16, 12, 16, 12)
-            setBackgroundColor(panel)
-        }
-        val heading = TextView(this).apply {
-            text = title
-            textSize = 18f
-            setTextColor(accent)
-            setTypeface(null, android.graphics.Typeface.BOLD)
-        }
-        val body = TextView(this).apply {
-            text = details
-            textSize = 14f
-            setTextColor(white)
-            setPadding(0, 8, 0, 2)
-        }
-        card.addView(heading)
-        card.addView(body)
-        val params = matchWidth()
-        params.bottomMargin = 12
-        page.addView(card, params)
-    }
-
-    private fun showCoachAnswer(question: String) {
-        val q = question.lowercase(Locale.ROOT)
-        val result = when {
-            q.contains("zone") || q.contains("ज़ोन") || q.contains("जोन") ->
-                "ज़ोन को बार-बार देखें, पहले से सुरक्षित रास्ता चुनें और आखिरी समय में भागने से बचें।"
-            q.contains("aim") || q.contains("निशाना") ->
-                "Training mode में छोटे अभ्यास करें। स्थिरता, सही timing और crosshair placement पर ध्यान दें।"
-            q.contains("team") || q.contains("टीम") || q.contains("साथी") ->
-                "टीम से संपर्क बनाए रखें, साथ में मूव करें और साथी की स्थिति की जानकारी साझा करें।"
-            q.contains("sensitivity") || q.contains("सेंसिटिविटी") ->
-                "एक बार में एक setting बदलें और Training mode में जाँचें। आरामदायक नियंत्रण को प्राथमिकता दें।"
-            q.contains("weapon") || q.contains("हथियार") ->
-                "हथियार की दूरी, recoil और reload timing समझें। अपने खेल के अनुसार loadout चुनें।"
-            q.isBlank() -> "पहले अपना सवाल लिखें।"
-            else -> "अच्छी रणनीति के लिए कवर, ज़ोन, टीमवर्क और अभ्यास पर ध्यान दें। आप zone, aim, team या sensitivity के बारे में पूछ सकते हैं।"
-        }
-        answer.text = result
-        speak(result)
-    }
-
-    private fun speak(message: String) {
-        if (ttsReady) {
-            tts?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "coach_message")
-        } else {
-            answer.text = "Voice तैयार हो रही है। कृपया थोड़ी देर बाद फिर दबाएँ।"
-        }
-    }
-
-    override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            val result = tts?.setLanguage(Locale("hi", "IN"))
-            ttsReady = result != TextToSpeech.LANG_MISSING_DATA &&
-                result != TextToSpeech.LANG_NOT_SUPPORTED
-        }
-    }
-
-    @Deprecated("Deprecated in Android")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == pickImageCode && resultCode == RESULT_OK) {
-            val uri: Uri? = data?.data
-            if (uri != null) screenshotPreview.setImageURI(uri)
-        }
-    }
-
-    override fun onDestroy() {
-        tts?.stop()
-        tts?.shutdown()
-        super.onDestroy()
-    }
-}
- और न ही aim या controls में बदलाव करता है।", 13f, Color.LTGRAY, false, Gravity.CENTER)
-        addGap(18)
-
-        addSection("🎯 Survival & Defence", "• खुले मैदान में देर तक न रुकें।\n• कवर से कवर तक सुरक्षित तरीके से जाएँ।\n• लड़ाई शुरू करने से पहले आसपास की स्थिति देखें।\n• जरूरत न हो तो अनावश्यक मुकाबले से बचें।")
-        addSection("🌀 Safe Zone Strategy", "• मैप पर ज़ोन की स्थिति समय-समय पर देखें।\n• ज़ोन के किनारे पर फँसने से बचने के लिए पहले से योजना बनाएँ।\n• सुरक्षित रास्ता चुनें और टीम से दूरी न बढ़ाएँ।")
-        addSection("🤝 Teamwork Coach", "• टीम के साथ संवाद बनाए रखें।\n• साथी की लोकेशन और ज़रूरत समझें।\n• अकेले आगे बढ़ने के बजाय साथ में मूव करें।\n• संसाधन और जानकारी टीम के साथ साझा करें।")
-        addSection("🎯 Aim Practice", "• ट्रेनिंग मोड में नियमित अभ्यास करें।\n• निशाने पर स्थिरता और सही timing पर ध्यान दें।\n• छोटी practice sessions रखें और अपनी प्रगति नोट करें।")
-        addSection("⚙️ Sensitivity Guide", "• एक बार में केवल एक setting बदलें।\n• Training mode में आराम से जाँचें।\n• जो setting आपके नियंत्रण में मदद करे, उसे रखें।\n• किसी दूसरे खिलाड़ी की setting हर डिवाइस पर समान काम नहीं करती।")
-        addSection("🔫 Weapon Basics", "• हथियार की दूरी और उपयोग समझें।\n• अपने खेलने के तरीके के अनुसार loadout चुनें।\n• recoil और reload timing का अभ्यास करें।")
-        addSection("📋 Match Review Checklist", "मैच के बाद खुद से पूछें:\n1. क्या मैंने ज़ोन समय पर देखा?\n2. क्या मैं कवर में रहा?\n3. क्या टीम से संपर्क बना रहा?\n4. किस गलती को अगली बार सुधारूँगा?")
-        addSection("📅 Daily Practice Plan", "• 5 मिनट: movement warm-up\n• 10 मिनट: aim practice\n• 5 मिनट: recoil और weapon practice\n• 5 मिनट: पिछले मैच की गलतियों की समीक्षा")
-
-        addGap(12)
-        addText("AI Coach से सवाल पूछें", 20f, accent, true)
-        coachInput = EditText(this).apply {
-            hint = "जैसे: ज़ोन, aim, टीम या sensitivity"
-            setHintTextColor(Color.LTGRAY)
-            setTextColor(white)
-            textSize = 15f
-            setPadding(14, 12, 14, 12)
-            setBackgroundColor(panel)
-        }
-        page.addView(coachInput, matchWidth())
-        addButton("जवाब देखें") { showCoachAnswer(coachInput.text.toString()) }
-        answer = addText("आपका जवाब यहाँ दिखाई देगा।", 15f, white, false)
-
-        addGap(14)
-        addText("मैच स्क्रीनशॉट चुनें", 20f, accent, true)
-        addText("स्क्रीनशॉट देखकर नीचे दी गई checklist से खुद समीक्षा करें। यह संस्करण तस्वीर का अपने-आप AI विश्लेषण नहीं करता।", 13f, Color.LTGRAY, false)
-        addButton("फोन से स्क्रीनशॉट चुनें") {
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "image/*"
-            }
-            startActivityForResult(intent, pickImageCode)
-        }
-        screenshotPreview = ImageView(this).apply {
-            adjustViewBounds = true
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            setBackgroundColor(panel)
-        }
-        page.addView(screenshotPreview, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 520
-        ))
-        addButton("स्क्रीनशॉट हटाएँ") { screenshotPreview.setImageDrawable(null) }
-
-        addGap(14)
-        addText("Voice Coach", 20f, accent, true)
-        addButton("हिंदी में सलाह सुनें") {
-            speak("सुरक्षित कवर चुनें, ज़ोन पर ध्यान दें, टीम के साथ रहें और हर मैच के बाद अपनी गलतियों की समीक्षा करें।")
-        }
-        addButton("आवाज़ बंद करें") { tts?.stop() }
-
-        addGap(18)
-        addText("नोट: यह ऑफलाइन गाइड है। इसमें लाइव गेम डेटा, ऑनलाइन AI सर्वर या ऑटोमैटिक मैच पहचान शामिल नहीं है।", 12f, Color.LTGRAY, false, Gravity.CENTER)
-    }
-
-    private fun matchWidth(): LinearLayout.LayoutParams =
-        LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-
-    private fun addGap(height: Int) {
-        val spacer = TextView(this)
-        page.addView(spacer, LinearLayout.LayoutParams(1, height))
-    }
-
-    private fun addText(
-        value: String,
-        size: Float,
-        color: Int,
-        bold: Boolean = false,
-        gravity: Int = Gravity.START
-    ): TextView {
-        val view = TextView(this).apply {
-            text = value
-            textSize = size
-            setTextColor(color)
-            this.gravity = gravity
-            if (bold) setTypeface(null, android.graphics.Typeface.BOLD)
-            setPadding(2, 7, 2, 7)
-        }
-        page.addView(view, matchWidth())
-        return view
-    }
-
-    private fun addButton(label: String, action: () -> Unit) {
-        val button = Button(this).apply {
-            text = label
-            setOnClickListener { action() }
-        }
-        val params = matchWidth()
-        params.topMargin = 6
-        params.bottomMargin = 6
-        page.addView(button, params)
-    }
-
-    private fun addSection(title: String, details: String) {
-        val card = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(16, 12, 16, 12)
-            setBackgroundColor(panel)
-        }
-        val heading = TextView(this).apply {
-            text = title
-            textSize = 18f
-            setTextColor(accent)
-            setTypeface(null, android.graphics.Typeface.BOLD)
-        }
-        val body = TextView(this).apply {
-            text = details
-            textSize = 14f
-            setTextColor(white)
-            setPadding(0, 8, 0, 2)
-        }
-        card.addView(heading)
-        card.addView(body)
-        val params = matchWidth()
-        params.bottomMargin = 12
-        page.addView(card, params)
-    }
-
-    private fun showCoachAnswer(question: String) {
-        val q = question.lowercase(Locale.ROOT)
-        val result = when {
-            q.contains("zone") || q.contains("ज़ोन") || q.contains("जोन") ->
-                "ज़ोन को बार-बार देखें, पहले से सुरक्षित रास्ता चुनें और आखिरी समय में भागने से बचें।"
-            q.contains("aim") || q.contains("निशाना") ->
-                "Training mode में छोटे अभ्यास करें। स्थिरता, सही timing और crosshair placement पर ध्यान दें।"
-            q.contains("team") || q.contains("टीम") || q.contains("साथी") ->
-                "टीम से संपर्क बनाए रखें, साथ में मूव करें और साथी की स्थिति की जानकारी साझा करें।"
-            q.contains("sensitivity") || q.contains("सेंसिटिविटी") ->
-                "एक बार में एक setting बदलें और Training mode में जाँचें। आरामदायक नियंत्रण को प्राथमिकता दें।"
-            q.contains("weapon") || q.contains("हथियार") ->
-                "हथियार की दूरी, recoil और reload timing समझें। अपने खेल के अनुसार loadout चुनें।"
-            q.isBlank() -> "पहले अपना सवाल लिखें।"
-            else -> "अच्छी रणनीति के लिए कवर, ज़ोन, टीमवर्क और अभ्यास पर ध्यान दें। आप zone, aim, team या sensitivity के बारे में पूछ सकते हैं।"
-        }
-        answer.text = result
-        speak(result)
-    }
-
-    private fun speak(message: String) {
-        if (ttsReady) {
-            tts?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "coach_message")
-        } else {
-            answer.text = "Voice तैयार हो रही है। कृपया थोड़ी देर बाद फिर दबाएँ।"
-        }
-    }
-
-    override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            val result = tts?.setLanguage(Locale("hi", "IN"))
-            ttsReady = result != TextToSpeech.LANG_MISSING_DATA &&
-                result != TextToSpeech.LANG_NOT_SUPPORTED
-        }
-    }
-
-    @Deprecated("Deprecated in Android")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == pickImageCode && resultCode == RESULT_OK) {
-            val uri: Uri? = data?.data
-            if (uri != null) screenshotPreview.setImageURI(uri)
-        }
-    }
-
-    override fun onDestroy() {
-        tts?.stop()
-        tts?.shutdown()
-        super.onDestroy()
-    }
-}
-
-
-import android.app.Activity
-import android.os.Bundle
-import android.graphics.Color
-import android.view.Gravity
-import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 
 class MainActivity : Activity() {
+
+    private lateinit var content: LinearLayout
+    private lateinit var answer: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val layout = LinearLayout(this).apply {
+        val scroll = ScrollView(this)
+        content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(30, 30, 30, 30)
-            setBackgroundColor(Color.rgb(15, 20, 35))
+            setPadding(24, 28, 24, 32)
+            setBackgroundColor(Color.rgb(13, 18, 32))
+        }
+        scroll.addView(content)
+        setContentView(scroll)
+
+        addText("PRO GAMER AI", 28f, Color.rgb(70, 220, 130), true, Gravity.CENTER)
+        addText("Hindi Gaming Coach", 16f, Color.WHITE, false, Gravity.CENTER)
+        addText(
+            "यह ऐप गेम खेलने के लिए सुरक्षित सलाह, रणनीति और अभ्यास योजना देता है। यह गेम को अपने-आप कंट्रोल नहीं करता।",
+            16f, Color.WHITE, false, Gravity.CENTER
+        )
+
+        addButton("सर्वाइवल टिप्स") {
+            showAnswer("1. खुले मैदान में बिना कवर के न रुकें।\n2. सुरक्षित क्षेत्र की ओर समय रहते बढ़ें।\n3. आसपास की आवाजों पर ध्यान दें।\n4. जरूरत से ज्यादा लड़ाई में न उलझें।")
         }
 
-        val title = TextView(this).apply {
-            text = "PRO GAMER AI"
-            textSize = 30f
-            setTextColor(Color.GREEN)
-            gravity = Gravity.CENTER
+        addButton("सेफ ज़ोन रणनीति") {
+            showAnswer("मैप देखते रहें। सुरक्षित क्षेत्र के किनारे की ओर सोच-समझकर बढ़ें। देर से भागने के बजाय पहले से रास्ता तय करें। रास्ते में कवर का उपयोग करें।")
         }
 
-        val subtitle = TextView(this).apply {
-            text = "AI Gaming Assistant for Android"
+        addButton("टीमवर्क कोच") {
+            showAnswer("टीम के साथ रहें। साथी को अपनी स्थिति बताएं। जरूरत पड़ने पर मदद करें। बिना बताए अकेले दूर न जाएं।")
+        }
+
+        addButton("Aim अभ्यास") {
+            showAnswer("अभ्यास मोड में रोज थोड़ी देर लक्ष्य पर निशाना लगाने का अभ्यास करें। पहले स्थिर लक्ष्य, फिर धीरे-धीरे चलते लक्ष्य पर अभ्यास करें।")
+        }
+
+        addButton("Sensitivity गाइड") {
+            showAnswer("Sensitivity हर फोन और खिलाड़ी के अनुसार अलग हो सकती है। एक बार में थोड़ा बदलाव करें और Training Ground में जाँचें। किसी दूसरे खिलाड़ी की सेटिंग को सीधे कॉपी करना जरूरी नहीं है।")
+        }
+
+        addButton("हथियार की जानकारी") {
+            showAnswer("हथियार चुनते समय दूरी, रीकॉइल और अपनी सहजता देखें। Training Ground में अलग-अलग हथियारों का अभ्यास करें।")
+        }
+
+        addButton("मैच रिव्यू") {
+            showAnswer("मैच के बाद सोचें:\n• क्या मैंने कवर लिया?\n• क्या मैं टीम के साथ था?\n• क्या मैंने सुरक्षित क्षेत्र पर ध्यान दिया?\n• अगली बार मैं क्या बेहतर कर सकता हूं?")
+        }
+
+        addButton("दैनिक अभ्यास योजना") {
+            showAnswer("10 मिनट: लक्ष्य अभ्यास\n10 मिनट: मूवमेंट और कवर\n10 मिनट: मैप और सुरक्षित क्षेत्र की समझ\n5 मिनट: पिछले मैच की गलतियों की समीक्षा\nबीच में आराम जरूर करें।")
+        }
+
+        addText("अपना सवाल लिखें", 18f, Color.WHITE, true, Gravity.START)
+        val question = EditText(this).apply {
+            hint = "जैसे: सुरक्षित क्षेत्र में कैसे पहुंचें?"
+            setHintTextColor(Color.LTGRAY)
+            setTextColor(Color.WHITE)
+            textSize = 16f
+            setPadding(14, 12, 14, 12)
+            setBackgroundColor(Color.rgb(37, 48, 68))
+        }
+        content.addView(question, matchWidth())
+
+        addButton("जवाब देखें") {
+            val q = question.text.toString().trim().lowercase()
+            val response = when {
+                q.contains("zone") || q.contains("ज़ोन") || q.contains("जोन") ->
+                    "मैप देखते रहें, सुरक्षित रास्ता चुनें और समय रहते क्षेत्र की ओर बढ़ें।"
+                q.contains("aim") || q.contains("निशाना") ->
+                    "Training Ground में रोज थोड़ी देर लक्ष्य अभ्यास करें और सेटिंग धीरे-धीरे बदलें।"
+                q.contains("team") || q.contains("टीम") ->
+                    "टीम के साथ रहें, अपनी स्थिति बताएं और साथियों की मदद करें।"
+                q.contains("sensitivity") || q.contains("सेंसिटिविटी") ->
+                    "सेटिंग अपने फोन के अनुसार रखें। थोड़ा बदलाव करके अभ्यास में जाँचें।"
+                q.isBlank() -> "कृपया पहले अपना सवाल लिखें।"
+                else -> "अच्छे प्रदर्शन के लिए कवर, मैप, टीमवर्क और नियमित अभ्यास पर ध्यान दें। यह ऐप ऑफलाइन सामान्य सलाह देता है।"
+            }
+            showAnswer(response)
+        }
+
+        answer = TextView(this).apply {
+            text = "आपका जवाब यहां दिखाई देगा।"
             textSize = 16f
             setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER
+            setPadding(16, 18, 16, 18)
+            setBackgroundColor(Color.rgb(27, 36, 55))
         }
+        content.addView(answer, matchWidth())
+    }
 
-        val start = Button(this).apply {
-            text = "START ASSISTANT"
-            setOnClickListener {
-                subtitle.text = "Assistant Ready"
-            }
+    private fun addText(
+        value: String,
+        size: Float,
+        color: Int,
+        bold: Boolean,
+        gravityValue: Int
+    ) {
+        val view = TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+            gravity = gravityValue
+            if (bold) setTypeface(null, android.graphics.Typeface.BOLD)
+            setPadding(4, 10, 4, 10)
         }
+        content.addView(view, matchWidth())
+    }
 
-        layout.addView(title)
-        layout.addView(subtitle)
-        layout.addView(start)
-        setContentView(layout)
+    private fun addButton(label: String, action: () -> Unit) {
+        val button = Button(this).apply {
+            text = label
+            textSize = 16f
+            setOnClickListener { action() }
+        }
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        params.setMargins(0, 8, 0, 8)
+        content.addView(button, params)
+    }
+
+    private fun showAnswer(value: String) {
+        answer.text = value
+    }
+
+    private fun matchWidth(): LinearLayout.LayoutParams {
+        return LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
     }
 }
