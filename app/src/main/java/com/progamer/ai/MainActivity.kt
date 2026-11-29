@@ -31,6 +31,7 @@ class MainActivity : Activity() {
         addText("PRO GAMER AI", 28f, Color.rgb(70, 220, 130), true, Gravity.CENTER)
         addText("Hindi Gaming Coach", 16f, Color.WHITE, false, Gravity.CENTER)
         addText(
+            https://github.com/muneshraj04-eng/pro-gamer-ai-freefire/edit/main/app/src/main/java/com/progamer/ai/MainActivity.kt
             "यह ऐप गेम खेलने के लिए सुरक्षित सलाह, रणनीति और अभ्यास योजना देता है। यह गेम को अपने-आप कंट्रोल नहीं करता।",
             16f, Color.WHITE, false, Gravity.CENTER
         )
