@@ -30,14 +30,16 @@ class MainActivity : Activity() {
 
         addText("PRO GAMER AI", 28f, Color.rgb(70, 220, 130), true, Gravity.CENTER)
         addText("Hindi Gaming Coach", 16f, Color.WHITE, false, Gravity.CENTER)
-        addText(
-            addText(
-    "यह ऐप गेम खेलने के लिए सुरक्षित सलाह, रणनीति और अभ्यास योजना देता है। यह गेम को अपने-आप कंट्रोल नहीं करता।",
-    16f, Color.WHITE, false, Gravity.CENTER
-)
-            "यह ऐप गेम खेलने के लिए सुरक्षित सलाह, रणनीति और अभ्यास योजना देता है। यह गेम को अपने-आप कंट्रोल नहीं करता।",
-            16f, Color.WHITE, false, Gravity.CENTER
-        )
+        addButton("Free Fire खोलें") {
+    val intent = packageManager.getLaunchIntentForPackage("com.dts.freefireth")
+        ?: packageManager.getLaunchIntentForPackage("com.dts.freefiremax")
+
+    if (intent != null) {
+        startActivity(intent)
+    } else {
+        showAnswer("Free Fire इंस्टॉल नहीं मिला।")
+    }
+}
 
         addButton("सर्वाइवल टिप्स") {
             showAnswer("1. खुले मैदान में बिना कवर के न रुकें।\n2. सुरक्षित क्षेत्र की ओर समय रहते बढ़ें।\n3. आसपास की आवाजों पर ध्यान दें।\n4. जरूरत से ज्यादा लड़ाई में न उलझें।")
